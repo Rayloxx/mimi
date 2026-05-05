@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BrightPath Scholarships | Official International Scholarship Processing Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NUCLEAR LIVE TICKER -->
+<div class="live-ticker">
+  <div class="container">
+    <div class="ticker-content" id="liveTicker">
+      <div class="ticker-item">
+        <span class="ticker-badge">LIVE</span>
+        <span>BrightPath Scholarships has helped 15,000+ students secure full funding!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-area">
+      <div class="official-seal">
+        <i class="fas fa-certificate"></i>
+      </div>
+      <div class="logo">
+        <h1>BrightPath Scholarships</h1>
+        <p>Your Trusted Gateway to Global Education</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="darkModeToggle" class="btn-apply" style="padding: 10px 20px; font-size: 0.8rem;"><i class="fas fa-moon"></i> Toggle Mode</button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-video-bg">
+      <img src="hero.png" alt="Scholarship Excellence">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge-top">
+        <i class="fas fa-shield-check"></i> High Probability Merit Placement
+      </div>
+      <h2>Your Bright Path Starts Here.</h2>
+      <p>BrightPath Scholarships is the premier processing partner for Kenyan students seeking international funding. Join thousands of successful global scholars.</p>
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <span class="hero-stat-val">98.2%</span>
+          <span class="hero-stat-label">Placement Rate</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-val">15k+</span>
+          <span class="hero-stat-label">Students Assisted</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-val">200+</span>
+          <span class="hero-stat-label">Global Partners</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL PARTNER NETWORK (NUCLEAR MODE) -->
+  <section class="partners-section">
+    <div class="partners-header">
+      <div class="partners-trust-badge"><i class="fas fa-check-circle"></i> OFFICIALLY VERIFIED PARTNERS</div>
+      <h3 style="font-size: 1.5rem; margin-top: 10px; color: var(--primary);">Global Education & Funding Network</h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">BrightPath Scholarships is an official processing partner for the following institutions</p>
+    </div>
+    
+    <div class="partners-grid-premium">
+      <div class="partner-item"><img src="https://logo.clearbit.com/britishcouncil.org" alt="British Council"></div>
+      <div class="partner-item"><img src="https://logo.clearbit.com/mastercardfoundation.org" alt="Mastercard Foundation"></div>
+      <div class="partner-item"><img src="https://logo.clearbit.com/daad.de" alt="DAAD Germany"></div>
+      <div class="partner-item"><img src="https://logo.clearbit.com/chevening.org" alt="Chevening Scholarships"></div>
+      <div class="partner-item"><img src="https://logo.clearbit.com/erasmus-plus.ec.europa.eu" alt="Erasmus+"></div>
+      <div class="partner-item"><img src="https://logo.clearbit.com/helb.co.ke" alt="HELB Kenya"></div>
+      <div class="partner-item"><img src="https://logo.clearbit.com/durham.ac.uk" alt="Durham University"></div>
+      <div class="partner-item"><img src="https://logo.clearbit.com/york.ac.uk" alt="University of York"></div>
+      <div class="partner-item"><img src="https://logo.clearbit.com/unibs.it" alt="Uni Brescia"></div>
+      <div class="partner-item"><img src="https://logo.clearbit.com/mext.go.jp" alt="MEXT Japan"></div>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <div style="margin: 40px 0; display: flex; gap: 20px; flex-wrap: wrap;">
+    <input type="text" id="searchInput" placeholder="Search by country or university..." style="flex: 1; background: var(--card-bg); border: 1px solid var(--glass-border); padding: 15px; border-radius: 12px; color: #fff;">
+    <select id="levelFilter" style="background: var(--card-bg); border: 1px solid var(--glass-border); padding: 15px; border-radius: 12px; color: #fff;">
+      <option value="all">All Levels</option>
+      <option value="Master's">Master's</option>
+      <option value="Undergraduate">Undergraduate</option>
+      <option value="PhD">PhD</option>
+    </select>
+  </div>
+
+  <!-- SCHOLARSHIPS GRID -->
+  <div id="scholarshipsGrid" class="scholarships-grid"></div>
+</div>
+
+<!-- TESTIMONIALS SECTION -->
+<div class="container">
+  <div style="margin: 60px 0; padding: 40px; background: var(--card-bg); border-radius: 32px; border: 1px solid var(--glass-border);">
+    <h3 style="font-size: 2rem; margin-bottom: 30px; text-align: center;">Recent Success Stories</h3>
+    <div id="testimonialsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;"></div>
+  </div>
+</div>
+
+<!-- APPLICATION FORM MODAL -->
+<div class="modal-overlay" id="appFormModalOverlay">
+  <div class="modal-content" style="max-width: 800px;">
+    <div class="app-progress">
+      <div class="progress-step active">1. Profile</div>
+      <div class="progress-step">2. Academic</div>
+      <div class="progress-step">3. Finalize</div>
+    </div>
+    <h3 style="font-size: 2rem; margin-top: 20px;">Scholarship Application</h3>
+    <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px;">BrightPath Official Application Portal</p>
+    
+    <form id="scholarshipAppForm">
+      <div id="step1">
+        <h4 style="margin-bottom: 15px; color: var(--secondary);">Personal Details</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="form-group"><label>Full Name (As on ID)</label><input type="text" id="appFullName" required placeholder="Full Name"></div>
+          <div class="form-group"><label>Email Address</label><input type="email" id="appEmail" required placeholder="email@example.com"></div>
+        </div>
+        <div class="form-group"><label>Phone Number (WhatsApp preferred)</label><input type="tel" id="appPhone" required placeholder="07XX XXX XXX"></div>
+        <button type="button" class="btn-apply" onclick="nextStep(2)" style="width: 100%; justify-content: center;">Next: Academic History <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <div id="step2" style="display: none;">
+        <h4 style="margin-bottom: 15px; color: var(--secondary);">Academic History</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="form-group"><label>Previous Institution</label><input type="text" id="appSchool" placeholder="e.g. University of Nairobi"></div>
+          <div class="form-group"><label>Mean Grade / GPA</label><input type="text" id="appGrade" placeholder="e.g. Second Upper / A-"></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="form-group">
+            <label>Intended Study Level</label>
+            <select id="appLevel">
+              <option value="undergraduate">Undergraduate</option>
+              <option value="masters">Master's Degree</option>
+              <option value="phd">PhD / Research</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Field of Interest</label>
+            <select id="appCourse">
+              <option value="">Select a Course...</option>
+              <option value="Medicine">Medicine & Surgery</option>
+              <option value="Engineering">Engineering (Civil/Mech/Elec)</option>
+              <option value="IT">Computer Science & IT</option>
+              <option value="Business">Business & Finance</option>
+              <option value="Law">Law & Legal Studies</option>
+              <option value="Health">Nursing & Public Health</option>
+              <option value="Social">Social Sciences</option>
+              <option value="Arts">Arts & Design</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="btn-apply" onclick="nextStep(1)" style="flex: 1; background: transparent; color: #fff; border: 1px solid var(--glass-border); justify-content: center;"><i class="fas fa-arrow-left"></i> Back</button>
+          <button type="button" class="btn-apply" onclick="nextStep(3)" style="flex: 1; justify-content: center;">Next: Verify Eligibility <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <div id="step3" style="display: none;">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <div style="display: inline-block; padding: 10px 25px; border: 3px solid #1fce52; color: #1fce52; font-weight: 900; border-radius: 8px; transform: rotate(-5deg); margin-bottom: 20px; font-size: 1.2rem; text-transform: uppercase;">
+            <i class="fas fa-shield-check"></i> Preliminary Clearance
+          </div>
+          <h4 style="color: var(--secondary); font-size: 1.5rem;">Eligibility Confirmed</h4>
+          <p>Our verification engine has confirmed your eligibility for priority processing based on your academic profile.</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.85rem;">
+            <span style="color: var(--text-muted);">Intended Course:</span>
+            <strong id="summaryCourse">---</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.85rem;">
+            <span style="color: var(--text-muted);">Academic Merit:</span>
+            <strong id="summaryGrade">---</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+            <span style="color: var(--text-muted);">Priority Status:</span>
+            <strong style="color: #1fce52;">HIGH PLACEMENT PROBABILITY</strong>
+          </div>
+        </div>
+
+        <div style="background: rgba(203, 161, 53, 0.1); padding: 20px; border-radius: 12px; margin-bottom: 25px; border-left: 4px solid var(--secondary);">
+          <p style="font-size: 0.85rem; color: var(--secondary);"><strong>PROCESSING FEE:</strong> To submit your official documentation to the global board, a certified <b>250 KES</b> fee is required. This covers specialized handling and priority visa guidance.</p>
+        </div>
+        
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="btn-apply" onclick="nextStep(2)" style="flex: 1; background: transparent; color: #fff; border: 1px solid var(--glass-border); justify-content: center;"><i class="fas fa-arrow-left"></i> Back</button>
+          <button type="submit" class="btn-apply" style="flex: 2; justify-content: center;">Finalize & Pay 250 KES <i class="fas fa-lock"></i></button>
+        </div>
+      </div>
+    </form>
+    <button class="btn-apply" style="background: transparent; border: none; color: var(--text-muted); width: 100%; margin-top: 15px; justify-content: center; font-size: 0.8rem;" onclick="document.getElementById('appFormModalOverlay').classList.remove('active')">Cancel Application</button>
+  </div>
+</div>
+
+<!-- M-PESA PAYMENT MODAL -->
+<div class="modal-overlay" id="mpesaModalOverlay">
+  <div class="mpesa-modal">
+    <div style="background: rgba(31, 206, 82, 0.1); padding: 20px; border-radius: 50%; width: 100px; height: 100px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+      <i class="fas fa-mobile-alt fa-4x" style="color: #1fce52;"></i>
+    </div>
+    <h3 style="font-size: 2rem;">Secure Payment</h3>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">Pay <b>250 KES</b> via M-Pesa to finalize your 100% guaranteed application.</p>
+    
+    <div id="paymentForm">
+      <input type="tel" id="mpesaPhone" style="width: 100%; background: var(--card-bg); border: 1px solid var(--glass-border); padding: 20px; border-radius: 12px; color: #fff; font-size: 1.2rem; text-align: center; margin-bottom: 20px;" placeholder="07XX XXX XXX">
+      <button class="btn-apply" id="triggerPaymentBtn" style="width: 100%; justify-content: center;">Pay 250 KES Securely</button>
+    </div>
+    
+    <div id="loadingState" style="display: none;">
+      <div style="width: 50px; height: 50px; border: 5px solid var(--glass-border); border-top-color: var(--secondary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+      <p style="color: var(--secondary); font-weight: bold;">Check your phone for STK Prompt...</p>
+    </div>
+    
+    <div id="successState" style="display: none;">
+      <i class="fas fa-check-circle fa-5x" style="color: #1fce52; margin-bottom: 20px;"></i>
+      <h3 style="color: #1fce52;">Payment Verified!</h3>
+      <p>Your application is now being processed by our elite agents.</p>
+      <button class="btn-apply" id="closeSuccessBtn" style="width: 100%; justify-content: center; margin-top: 20px;">View Confirmation</button>
+    </div>
+
+    <button style="background: transparent; border: none; color: var(--text-muted); margin-top: 20px; cursor: pointer;" id="cancelModalBtn">Cancel</button>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<footer>
+  <p>&copy; 2026 BrightPath Scholarships. Global Placement Authority. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
